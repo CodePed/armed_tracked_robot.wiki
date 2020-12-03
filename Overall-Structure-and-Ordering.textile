@@ -1,0 +1,13 @@
+CMakeList 的一些關鍵設定是有順序性的，就像普通的Code一樣，有時序性，如果沒有依照順序去做設定的話，在編譯的時候可能會跳出錯誤或以錯誤的方式編譯連結(然後還編譯成功，這種最恐怖)
+基本上關鍵設定有這些
+1.Required CMake Version(cmake_minimum_required)
+2.Package Name(project())
+3.Find other CMake/Catkin packages for build(find packages())
+4.Enable Python module support(catkin_python_setup)
+5.Message/Service/Action Generators(add_message_files(), add_service_files(), add_action_files())
+6.Invoke message/service/action generator(generate_messages())
+7.Specify packages build info export(catkin_packages())
+8.Libraries/Executables to build(add_library()/add_executable()/target_link_libraries())
+9.Tests to build(catkin_add)gtest())
+10.Install rules(install())
+以下就會針對各項目說明功能並提供Example Project輔助對照
